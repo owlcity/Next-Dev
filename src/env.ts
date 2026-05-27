@@ -1,6 +1,11 @@
 import { createEnv } from "@t3-oss/env-nextjs";
+import { config } from "dotenv";
 import { z } from "zod";
  
+// Load .env first, then .env.local to allow local overrides (and keep compatibility with README)
+config();
+config({ path: ".env.local" });
+
 export const env = createEnv({
   server: {
     // BetterAuth
@@ -9,14 +14,17 @@ export const env = createEnv({
     // Database
     DATABASE_URL: z.string().min(1),
     // Github
-    GITHUB_CLIENT_ID: z.string().min(1),
-    GITHUB_CLIENT_SECRET: z.string().min(1),
+    // Optional: allow running migrations / local dev without enabling GitHub OAuth
+    GITHUB_CLIENT_ID: z.string().optional(),
+    GITHUB_CLIENT_SECRET: z.string().optional(),
     // Google
-    GOOGLE_CLIENT_ID: z.string().min(1),
-    GOOGLE_CLIENT_SECRET: z.string().min(1),
+    // Optional: allow running migrations / local dev without enabling Google OAuth
+    GOOGLE_CLIENT_ID: z.string().optional(),
+    GOOGLE_CLIENT_SECRET: z.string().optional(),
     // Discord
-    DISCORD_CLIENT_ID: z.string().min(1),
-    DISCORD_CLIENT_SECRET: z.string().min(1),
+    // Optional: allow running migrations / local dev without enabling Discord OAuth
+    DISCORD_CLIENT_ID: z.string().optional(),
+    DISCORD_CLIENT_SECRET: z.string().optional(),
   },
   client: {},
   experimental__runtimeEnv: {},

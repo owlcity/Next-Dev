@@ -1,14 +1,14 @@
 "use client";
 
-import { useState } from "react";
 import ThemeToggler from "@/components/theme/toggler";
 import { Button } from "@/components/ui/button";
 import { UserProfile } from "@/components/user-profile";
 import { siteConfig } from "@/config/site.config";
-import { cn } from "@/lib/utils";
-import { PanelsTopLeft, Shield, Database, Server, Component, Code, ArrowRight, Sparkle, Github, Copy, Check, ArrowUpRight } from "lucide-react";
-import Link from "next/link";
 import { useSession } from "@/lib/auth-client";
+import { cn } from "@/lib/utils";
+import { ArrowRight, ArrowUpRight, Check, Code, Component, Copy, Database, Github, PanelsTopLeft, Server, Shield, Sparkle } from "lucide-react";
+import Link from "next/link";
+import { useState } from "react";
 
 export default function Home() {
   const [copied, setCopied] = useState(false);
@@ -23,7 +23,7 @@ export default function Home() {
   }
 
   return (
-    <div className="w-full h-auto md:h-screen overflow-y-auto md:overflow-hidden flex flex-col items-center justify-center">
+    <div className="w-full h-auto md:h-screen overflow-y-auto md:overflow-hidden flex flex-col items-center justify-center pt-2">
       <div className="w-full max-w-7xl mx-auto border border-dashed flex flex-col my-2">
         <div className="w-full flex justify-between divide-x">
           <div className="relative hidden md:flex w-1/3 aspect-square bg-black items-center justify-center group/titan border-dashed">
